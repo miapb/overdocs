@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.samples/
+screenshots/
+overdocs.config*local.ts
+overdocs.config*local.summaries.json
+overdocs.config*local.page-summaries.json
+overdocs.config*local.plain-pages.json
+overdocs.config*local.glossary.json
+overdocs.config*local.diagram-notes.json
+overdocs.config*local.settings.json
+.claude/
+test-results/
+tsconfig.tsbuildinfo
+.scan-terms.local
+lib/

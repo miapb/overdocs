@@ -1,0 +1,17 @@
+{
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "/_content/*", "/llms.txt", "/llms-full.txt", "/licenses.txt"]
+  },
+  "routes": [
+    {
+      "route": "/_content/files/*",
+      "headers": { "Content-Security-Policy": "sandbox" }
+    }
+  ],
+  "globalHeaders": {
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' 'sha256-A1nTiyQ05857tNkz8i90gh566AKep84XffTDX4GrRyY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https: http://localhost:*; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  }
+}

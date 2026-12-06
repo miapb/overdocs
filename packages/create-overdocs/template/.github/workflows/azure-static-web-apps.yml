@@ -1,0 +1,41 @@
+name: Docs on Azure Static Web Apps
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  repository_dispatch:
+    types: [docs-changed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.OVERDOCS_TOKEN || github.token }}
+      GITLAB_TOKEN: ${{ secrets.OVERDOCS_GITLAB_TOKEN }}
+      AZURE_DEVOPS_TOKEN: ${{ secrets.OVERDOCS_AZURE_DEVOPS_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history, so each page shows when it last changed.
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx overdocs check
+      - run: npx overdocs build
+      # Static Web Apps reads its routing and headers from the folder it deploys.
+      - run: cp staticwebapp.config.json dist/
+      - uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          app_location: dist
+          skip_app_build: true

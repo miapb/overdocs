@@ -1,0 +1,25 @@
+{
+  "name": "create-overdocs",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Starts an Overdocs hub: one docs site for many repos.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miapb/overdocs.git",
+    "directory": "packages/create-overdocs"
+  },
+  "homepage": "https://github.com/miapb/overdocs#readme",
+  "bugs": "https://github.com/miapb/overdocs/issues",
+  "type": "module",
+  "bin": {
+    "create-overdocs": "index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "template"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  }
+}

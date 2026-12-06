@@ -1,0 +1,9 @@
+# Data this repo reads and writes, for the data flow diagram in Overdocs.
+reads:
+  - from: Payment provider
+    data: payment status
+    how: webhook
+writes:
+  - to: Orders DB
+    data: orders and payments
+    how: SQL

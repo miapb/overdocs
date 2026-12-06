@@ -1,0 +1,6 @@
+{
+  "name": "@example/shop-client",
+  "version": "1.4.0",
+  "description": "Typed client for the Shop API",
+  "types": "dist/index.d.ts"
+}

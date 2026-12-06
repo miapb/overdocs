@@ -1,0 +1,14 @@
+{
+  "name": "@example/shop-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Web shop front end",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@example/shop-client": "^1.4.0",
+    "react": "^19.0.0"
+  }
+}

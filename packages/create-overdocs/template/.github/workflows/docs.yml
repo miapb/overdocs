@@ -1,0 +1,63 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Rebuild every night, so changes in the source repos show up without a push here.
+  schedule:
+    - cron: '17 3 * * *'
+  # A source repo can ask for a rebuild right away: see "Rebuild when a source repo changes" in the README.
+  repository_dispatch:
+    types: [docs-changed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # A read-only token for private source repos; the default token only reads this one.
+      GITHUB_TOKEN: ${{ secrets.OVERDOCS_TOKEN || github.token }}
+      GITLAB_TOKEN: ${{ secrets.OVERDOCS_GITLAB_TOKEN }}
+      AZURE_DEVOPS_TOKEN: ${{ secrets.OVERDOCS_AZURE_DEVOPS_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Full history, so each page shows when it last changed.
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx overdocs check
+      # GitHub Pages serves a project site under /<repo>/. Taken from GITHUB_REPOSITORY, since scheduled runs have
+      # no github.event.repository.
+      - run: OVERDOCS_BASE="/${GITHUB_REPOSITORY#*/}/" npx overdocs build
+      # The site routes in the browser, so every unknown path must load the app.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

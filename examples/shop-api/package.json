@@ -1,0 +1,13 @@
+{
+  "name": "@example/shop-api",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Order and payment service for the sample shop",
+  "scripts": {
+    "dev": "node --watch src/server.ts",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

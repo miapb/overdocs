@@ -1,0 +1,30 @@
+Overdocs
+Copyright 2026 The Overdocs authors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+A site that Overdocs builds includes the following third-party software. Every
+built site has this notice and their full licence texts in /licenses.txt.
+
+Mermaid (https://github.com/mermaid-js/mermaid)
+  Copyright (c) 2014 - 2022 Knut Sveidqvist. MIT License.
+  Includes code based on Pele (https://github.com/obsidianmd/pele), MIT License;
+  see THIRD_PARTY_NOTICES in the mermaid package.
+
+elkjs (https://github.com/kieler/elkjs), used by Mermaid for ELK layouts
+  Copyright (c) 2017, 2021 Kiel University and others.
+  Used under the Eclipse Public License 2.0 (https://www.eclipse.org/legal/epl-2.0/),
+  one of its two licence choices. The source code is available at
+  https://github.com/kieler/elkjs.
+
+Inter (https://github.com/rsms/inter), via @fontsource-variable/inter
+  Copyright 2016 The Inter Project Authors.
+  SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+
+JetBrains Mono (https://github.com/JetBrains/JetBrainsMono), via
+@fontsource-variable/jetbrains-mono
+  Copyright 2020 The JetBrains Mono Project Authors.
+  SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+
+Text that Overdocs writes with a language model into a user's hub belongs to
+that user; Overdocs claims no rights in it.

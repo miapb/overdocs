@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OVERDOCS_CONFIG: overdocs.config.ts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Build the package code
+        run: npm run build:lib
+      - run: npm test
+      - name: Build the sample hub
+        run: npm run build
+      - name: Smoke test
+        run: |
+          npx playwright install --with-deps chromium
+          npm run dev -- --port 5173 &
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:5173 && break; sleep 1; done
+          npm run smoke -- http://localhost:5173
+      - name: Scan for secrets and private terms
+        run: node scripts/scan.mjs
+        env:
+          # A secret, so the list of names is not public either.
+          OVERDOCS_SCAN_TERMS: ${{ secrets.SCAN_TERMS }}
+      - name: Scan the whole history with gitleaks
+        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f git --redact --verbose /repo
+      - name: Licence report
+        run: node scripts/licenses.mjs
