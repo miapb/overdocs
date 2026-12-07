@@ -7,7 +7,8 @@ and versions follow [Semantic Versioning](https://semver.org/); before 1.0, a mi
 
 ### Added
 
-- Overview folds long sections behind their first sentence, with a button to read the section.
+- Overview folds long sections behind their first sentence, with a button to read the section. Find in page
+  still finds text in a folded section and opens it, in browsers that support it.
 
 ### Changed
 

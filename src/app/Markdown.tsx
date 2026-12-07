@@ -67,7 +67,7 @@ function FoldSection({ summary, children }: { summary: string; children: ReactNo
   const { mode } = useSite();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLElement>(null);
-  const [heading, ...body] = Children.toArray(children);
+  const [heading, ...rest] = Children.toArray(children);
 
   // From the router, not hashchange: a <Link> to this page with a hash uses pushState, which fires no hashchange.
   const { hash } = useLocation();
@@ -77,6 +77,19 @@ function FoldSection({ summary, children }: { summary: string; children: ReactNo
   }, [hash]);
 
   const folded = mode === 'overview' && !open;
+  // React only writes hidden as a boolean; "until-found" lets find-in-page reach the folded text and open it.
+  const body = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    if (folded) body.current?.setAttribute('hidden', 'until-found');
+    else body.current?.removeAttribute('hidden');
+  }, [folded]);
+  useEffect(() => {
+    const el = body.current;
+    const reveal = () => setOpen(true);
+    el?.addEventListener('beforematch', reveal);
+    return () => el?.removeEventListener('beforematch', reveal);
+  }, []);
+
   return (
     <section className="fold" ref={ref}>
       {heading}
@@ -88,7 +101,7 @@ function FoldSection({ summary, children }: { summary: string; children: ReactNo
           </button>
         </p>
       )}
-      <div hidden={folded}>{body}</div>
+      <div ref={body}>{rest}</div>
     </section>
   );
 }
