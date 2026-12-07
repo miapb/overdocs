@@ -1207,6 +1207,27 @@ a.chip:hover,
   margin-top: 0.6rem;
 }
 
+.fold-summary {
+  color: var(--muted);
+}
+
+.fold-open {
+  display: inline-flex;
+  margin-left: 0.25rem;
+  padding: 0.15rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.fold-open:hover {
+  color: var(--text);
+}
+
 .content table {
   display: block;
   overflow-x: auto;

@@ -1,13 +1,13 @@
 import type { Root } from 'hast';
 import { type Components, toJsxRuntime } from 'hast-util-to-jsx-runtime';
-import { type ComponentProps, memo, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Children, type ComponentProps, memo, type ReactNode, startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Fragment, jsx, jsxs } from 'react/jsx-runtime';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { resolveLink } from '../core/links.ts';
 import type { SiteSource } from '../core/types.ts';
 import { withCode } from './inline.tsx';
 import { Mermaid } from './Mermaid.tsx';
-import { SUMMARY_SLOT, splitTree } from './tree.ts';
+import { FOLD_SUMMARY, SUMMARY_SLOT, foldSections, splitTree } from './tree.ts';
 import { parseMarkdown } from './parseClient.ts';
 import { useSite, withBase } from './site.ts';
 
@@ -62,6 +62,37 @@ function CodeBlock(props: ComponentProps<'pre'>) {
   );
 }
 
+// Same elements in both modes, only `hidden` changes, so nothing inside remounts when the mode switches.
+function FoldSection({ summary, children }: { summary: string; children: ReactNode }) {
+  const { mode } = useSite();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+  const [heading, ...body] = Children.toArray(children);
+
+  // From the router, not hashchange: a <Link> to this page with a hash uses pushState, which fires no hashchange.
+  const { hash } = useLocation();
+  useEffect(() => {
+    const id = decodeURIComponent(hash.slice(1));
+    if (id && ref.current?.querySelector(`[id="${CSS.escape(id)}"]`)) setOpen(true);
+  }, [hash]);
+
+  const folded = mode === 'overview' && !open;
+  return (
+    <section className="fold" ref={ref}>
+      {heading}
+      {folded && (
+        <p className="fold-summary">
+          {summary}{' '}
+          <button type="button" className="fold-open" onClick={() => setOpen(true)}>
+            Read section
+          </button>
+        </p>
+      )}
+      <div hidden={folded}>{body}</div>
+    </section>
+  );
+}
+
 type Parsed = { id: number; chunks: Root[]; complete: boolean } | { id: number; error: string };
 let parsedId = 0;
 
@@ -74,7 +105,7 @@ export const Markdown = memo(function Markdown({ source, file, markdown, summary
     const id = parsedId++;
     const job = parseMarkdown(markdown, (preview) => !cancelled && setParsed({ id, chunks: [preview], complete: false }));
     job.result.then(
-      (tree) => !cancelled && setParsed({ id, chunks: splitTree(tree, FIRST_CHUNK, CHUNK), complete: true }),
+      (tree) => !cancelled && setParsed({ id, chunks: splitTree(foldSections(tree), FIRST_CHUNK, CHUNK), complete: true }),
       (e: unknown) => !cancelled && setParsed({ id, error: String(e) }),
     );
     return () => {
@@ -169,6 +200,11 @@ export const Markdown = memo(function Markdown({ source, file, markdown, summary
         ) : null;
       }
       return <div {...rest} />;
+    },
+    section({ node: _node, children, ...rest }) {
+      const summary = (rest as Record<string, unknown>)[FOLD_SUMMARY];
+      if (typeof summary === 'string') return <FoldSection summary={summary}>{children}</FoldSection>;
+      return <section {...rest}>{children}</section>;
     },
     pre({ children, node, ...rest }) {
       // A Mermaid block should not sit inside a <pre>.

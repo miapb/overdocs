@@ -309,7 +309,8 @@ in another header and is not supported.
   sidebar, the outline or the Ask chat to resize it; double-click the edge to reset it. A folded sidebar keeps its
   links as icons.
 - **Developer** shows the page as written. **Overview** is for readers who don't need the code: code blocks
-  fold behind a "Show code" button, the file path and Copy as Markdown are hidden, and the glossary words the page
+  fold behind a "Show code" button, long sections (80 words or more under a level-2 heading, without a diagram)
+  fold behind their first sentence, the file path and Copy as Markdown are hidden, and the glossary words the page
   uses are listed at its end. All of that works without an LLM. A page with a plain-language version (see `--plain`
   under [LLM summaries](#llm-summaries-optional)) shows that instead. Both choices, and the light, dark or auto theme,
   are remembered in the browser.

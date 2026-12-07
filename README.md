@@ -37,8 +37,8 @@ To run the sample hub from this repo instead, clone it and run `npm install` and
 
 - **One site for many repos.** Each repo keeps its own Markdown; Overdocs reads it at build time, gives each repo a
   sidebar group, fixes links between its files and renders Mermaid diagrams. Search covers every repo.
-- **Two ways to read.** Developer shows the page as written. Overview folds code away and lists the glossary words
-  each page uses, for managers, testers and new starters.
+- **Two ways to read.** Developer shows the page as written. Overview folds code and long sections away and lists
+  the glossary words each page uses, for managers, testers and new starters.
 - **Projects from the code.** Group repos into a project and get a page with an architecture diagram drawn from
   their package, OpenAPI and compose files, and Airflow DAGs if you turn them on.
 - **Knowing what is out of date.** Each page shows its owner (from CODEOWNERS) and when it last changed. What
