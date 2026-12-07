@@ -5,11 +5,17 @@ rewriting them in another format or running a portal. Developers read the docs a
 Overview with short summaries, a glossary and diagrams of how the systems connect. No server, no account, no AI
 required.
 
+> **Early version (0.x).** It works, but expect rough edges and changes between versions. Issues and ideas are
+> welcome.
+
 ![A page in Overdocs: the sidebar lists two repos, and the page shows its owner, when it last changed and a Mermaid diagram](docs/images/page.png)
 
 ## Try it
 
-Needs Node 22.18 or newer. There is no public demo site yet, so start with the sample hub in this repo:
+**[Open the demo](https://miapb.github.io/overdocs/)**: the sample hub from `examples/`, two small repos of a
+made-up web shop.
+
+To run it yourself you need Node 22.18 or newer:
 
 ```sh
 git clone https://github.com/miapb/overdocs.git && cd overdocs
