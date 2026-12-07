@@ -442,6 +442,7 @@ export function overdocs(options: OverdocsOptions): Plugin {
   let building = false;
   // The Review page keeps its own state, so its saves reload the content without reloading the page.
   let quietWrite: string | undefined;
+  let savingSettings: { file: string; done: Promise<Content> } | undefined;
   const loadOptions = {
     summaries: options.summaries,
     pageSummaries: options.pageSummaries,
@@ -497,6 +498,17 @@ export function overdocs(options: OverdocsOptions): Plugin {
         if (missing.length) throw new Error(`No folder at ${missing.map((s) => `${s.local} (${s.slug})`).join(', ')}.`);
         await writeFile(`${file}.tmp`, `${JSON.stringify(settings, null, 2)}\n`);
         await rename(`${file}.tmp`, file);
+        // Set before any fs event can run, so the watcher waits for this load instead of doubling the host API calls.
+        const done = load();
+        savingSettings = { file: normalizePath(file), done };
+        // Otherwise a repo that can't be read only shows up in the terminal, and the site looks unchanged.
+        try {
+          await done;
+        } catch (e) {
+          return sendJson(res, 200, { ok: true, warning: e instanceof Error ? e.message : String(e) });
+        } finally {
+          if (savingSettings?.done === done) savingSettings = undefined;
+        }
         sendJson(res, 200, { ok: true });
       } catch (e) {
         sendJson(res, 400, { error: e instanceof Error ? e.message : String(e) });
@@ -597,8 +609,10 @@ export function overdocs(options: OverdocsOptions): Plugin {
       // The summaries and settings files may appear after the server started, and deleting settings undoes them.
       server.watcher.on('all', async (event, file) => {
         if (!['change', 'add', 'unlink'].includes(event) || !watched.has(normalizePath(file))) return;
+        const saved = savingSettings?.file === normalizePath(file) ? savingSettings : undefined;
+        if (saved) savingSettings = undefined;
         try {
-          await load();
+          await (saved?.done ?? load());
         } catch (e) {
           server.config.logger.error(`overdocs: ${e instanceof Error ? e.message : String(e)}`);
           return;

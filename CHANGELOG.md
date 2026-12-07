@@ -13,6 +13,11 @@ and versions follow [Semantic Versioning](https://semver.org/); before 1.0, a mi
 
 - Edit hub shows its files relative to the hub folder instead of as full paths.
 
+### Fixed
+
+- Saving a repo in Edit hub that can't be read, such as a private repo without a token, now says so on the page
+  instead of only in the terminal.
+
 ## [0.1.0] - 2026-12-07
 
 First public release: one static docs site from the Markdown in GitHub, GitLab, Azure DevOps and local repos, with

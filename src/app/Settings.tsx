@@ -346,10 +346,14 @@ export function Settings() {
     setStatus({ kind: 'saving', text: 'Saving…' });
     try {
       const res = await fetch(settingsUrl(), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(draft) });
-      const body = (await res.json()) as { error?: string };
+      const body = (await res.json()) as { error?: string; warning?: string };
       if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
       setLoaded({ ...loaded, settings: draft, saved: true });
-      setStatus({ kind: 'saved', text: 'Saved. The hub reloads with the new repos in a moment.' });
+      setStatus(
+        body.warning
+          ? { kind: 'error', text: `Saved, but the hub can't read the repos, so it keeps showing the old ones. ${body.warning}` }
+          : { kind: 'saved', text: 'Saved. The hub reloads with the new repos in a moment.' },
+      );
     } catch (e) {
       setStatus({ kind: 'error', text: e instanceof Error ? e.message : String(e) });
     }
