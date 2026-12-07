@@ -5,6 +5,8 @@ and versions follow [Semantic Versioning](https://semver.org/); before 1.0, a mi
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-08
+
 ### Added
 
 - Overview folds long sections behind their first sentence, with a button to read the section. Find in page
@@ -25,5 +27,6 @@ First public release: one static docs site from the Markdown in GitHub, GitLab, 
 Developer and Overview modes, project pages drawn from the code, a glossary, What changed, Doc gaps, optional AI
 summaries and Ask the docs, and `npm create overdocs` to start a hub.
 
-[Unreleased]: https://github.com/miapb/overdocs/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/miapb/overdocs/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/miapb/overdocs/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/miapb/overdocs/releases/tag/v0.1.0
