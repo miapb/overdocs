@@ -1,0 +1,23 @@
+# Changelog
+
+What changed for people who run a hub. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and versions follow [Semantic Versioning](https://semver.org/); before 1.0, a minor version may break things.
+
+## [Unreleased]
+
+### Added
+
+- Overview folds long sections behind their first sentence, with a button to read the section.
+
+### Changed
+
+- Edit hub shows its files relative to the hub folder instead of as full paths.
+
+## [0.1.0] - 2026-12-07
+
+First public release: one static docs site from the Markdown in GitHub, GitLab, Azure DevOps and local repos, with
+Developer and Overview modes, project pages drawn from the code, a glossary, What changed, Doc gaps, optional AI
+summaries and Ask the docs, and `npm create overdocs` to start a hub.
+
+[Unreleased]: https://github.com/miapb/overdocs/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/miapb/overdocs/releases/tag/v0.1.0

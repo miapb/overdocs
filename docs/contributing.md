@@ -23,6 +23,9 @@ npm run smoke -- http://localhost:5173
 code is written (see `biome.json`). CI also runs `npm run lint:package`, which checks what the two npm packages
 ship, and actionlint on the workflows.
 
+A change that people running a hub can see also updates the guide (`docs/`) and adds a line under Unreleased in
+`CHANGELOG.md`.
+
 The smoke test clicks through the sample hub, so it needs `npm run dev` running with the sample config
 (`OVERDOCS_CONFIG=overdocs.config.ts` when you also have an `overdocs.config.local.ts`). It needs a git clone, not
 a downloaded ZIP, because it checks the page dates that come from git history, and it uses Chrome or Playwright's
@@ -58,13 +61,17 @@ repository secret, and also scans the whole history with gitleaks. Third-party n
 
 ## Releasing to npm
 
-Both packages share one version. Raise `version` in `package.json` and `packages/create-overdocs/package.json`
-together (the starter installs `overdocs` at its own version), commit, then from a clean checkout of `main`:
+Both packages share one version, and the starter installs `overdocs` at its own version.
 
-```sh
-npm ci
-npm publish
-cd packages/create-overdocs && npm publish
-```
+1. On `dev`, raise `version` in `package.json` and `packages/create-overdocs/package.json`, and in
+   `CHANGELOG.md` rename Unreleased to the version with today's date and start an empty Unreleased.
+2. Move `main` to that commit and wait for CI to pass.
+3. Tag it and push the tag: `git tag v0.2.0 main` and `git push origin v0.2.0`.
+4. The Release workflow checks that the tag, both versions and the changelog agree, runs the tests, and stages
+   both packages on npm through trusted publishing, so no npm token is stored anywhere. It also makes a GitHub
+   release with the changelog section as notes.
+5. Approve both staged packages on npmjs.com (Staged Packages) or with `npm stage approve <id>`. Only then are they
+   installable.
 
-`npm publish` builds `lib/` first (`prepack`). Check the contents beforehand with `npm pack --dry-run`.
+Trusted publishing is set up once per package on npmjs.com, under Settings → Trusted publishing: GitHub Actions,
+repository `miapb/overdocs`, workflow `release.yml`.
