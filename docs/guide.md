@@ -3,60 +3,55 @@
 How to point Overdocs at your repos, what it builds from them, and the commands. For a first look, see the
 [README](../README.md).
 
-## Quick start
+## Start a hub
 
-Needs Node 22.18 or newer.
+A hub is a small repo of your own: a config that lists your repos, and Overdocs installed from npm. You don't
+clone or fork Overdocs. Needs Node 22.18 or newer.
 
-```sh
-npm install
-npm run dev
-```
+1. In any folder, run `npm create overdocs@latest our-docs`. It asks for a title, your repos (`owner/name` for
+   GitHub, `gitlab:group/name`, `azure:org/project/repo` or a folder) and where to publish (GitHub Pages, Azure
+   Static Web Apps, Docker or nothing yet). It writes the folder `our-docs` with `overdocs.config.ts`,
+   `package.json`, a README and the files for that host.
+2. In `our-docs`, run `npm install` and `npm run dev`, and open the address it prints.
+3. Add, group and order repos on the [Edit hub page](#edit-hub-page), or in `overdocs.config.ts`.
+4. Push `our-docs` to a new GitHub repo, and follow the last steps in its README. See [Deploy a hub](deploy.md)
+   and [Protect your site](protect-your-site.md).
+5. To upgrade, run `npm install overdocs@latest` in the hub. [CHANGELOG.md](../CHANGELOG.md) says what changed.
 
-This opens the sample site built from the two example repos in `examples/`.
+## Your repos
 
-## Start a hub repo
-
-The starter makes a repo of its own for a hub, with Overdocs as a dependency instead of a fork:
-
-```sh
-npm create overdocs@latest our-docs
-```
-
-It asks for a title, the repos (`owner/name` for GitHub, `gitlab:group/name`, `azure:org/project/repo` or a
-folder) and how to publish, and writes `overdocs.config.ts`, `package.json`, a README and the files for GitHub
-Pages, Azure Static Web Apps or Docker. From a clone of this repo, `node packages/create-overdocs/index.mjs our-docs`
-does the same. See [Deploy a hub](deploy.md) and [Protect your site](protect-your-site.md).
-
-## Use your own repos
-
-Copy `overdocs.config.ts` to `overdocs.config.local.ts` (git-ignored, used when it exists) and list your repos:
+The hub's `overdocs.config.ts` lists the repos:
 
 ```ts
-import { defineConfig } from './src/core/config.ts';
+import { defineConfig } from 'overdocs';
 
 export default defineConfig({
   title: 'Our project',
   defaultLanguage: 'en',
   sources: [
-    { slug: 'api', label: 'API', local: '../api', repoUrl: 'https://github.com/org/api' },
-    { slug: 'web', label: 'Web app', local: '../web', include: ['*.md', 'docs/**/*.md'] },
+    { slug: 'api', label: 'API', github: 'org/api' },
+    { slug: 'web', label: 'Web app', gitlab: 'org/web', include: ['*.md', 'docs/**/*.md'] },
     { slug: 'infra', label: 'Infrastructure', github: 'org/infra', branch: 'dev' },
+    { slug: 'notes', label: 'Notes', local: '../notes', repoUrl: 'https://github.com/org/notes' },
   ],
 });
 ```
 
-`local` is relative to the config file. To pick another config file, set `OVERDOCS_CONFIG`. Any file named
-`overdocs.config*local.ts` is git-ignored.
+`slug` is the repo's name in the site's addresses and `label` the name readers see. A repo comes from GitHub,
+GitLab, Azure DevOps (see below) or, with `local`, a folder relative to the config file. A local folder is read as
+it is on disk, so it suits trying things out; the published site reads repos from their host.
 
 ### Edit hub page
 
 With `npm run dev`, **Edit hub** at the bottom of the sidebar opens a page where you add a folder, a GitHub
 repo, a GitLab project or an Azure DevOps repo, put repos into groups, drag them into order and set the model
-for summaries. It saves to a JSON file next to the config (`overdocs.config.local.settings.json` for `overdocs.config.local.ts`, git-ignored like the config),
-and the site reloads. The repos, groups and model in that file replace the ones in the config. Other options on
-a repo, such as `include` or `repoUrl`, stay in the config and are matched by the repo's URL name, so renaming it
-there or on the page drops them. Delete the file to go back to the config alone. The page
-only answers the dev server's own pages opened on localhost and is not part of a built site.
+for summaries. It saves to `overdocs.config.settings.json` next to the config, and the site reloads. Commit that
+file: the build reads it too, so the published site gets the same repos.
+
+The repos, groups and model in that file replace the ones in the config. Other options on a repo, such as
+`include` or `repoUrl`, stay in the config and are matched by the repo's URL name, so renaming it there or on the
+page drops them. Delete the file to go back to the config alone. The page only answers the dev server's own pages
+opened on localhost and is not part of a built site.
 
 ### GitHub repos
 
@@ -323,9 +318,11 @@ in another header and is not supported.
 
 ## Commands
 
+Run these in the hub. `npm create overdocs` sets them up as npm scripts for the `overdocs` command.
+
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Site with live reload when a local source file changes (new files need a restart) |
+| `npm run dev` | Site with live reload when a local source file changes (new files need a restart), and the Edit hub page |
 | `npm run build` | Static site in `dist/` |
 | `npm run preview` | Serves the built site |
 | `npm run check [-- --strict]` | Fails when a repo cannot be read, a link leads nowhere, or, with `publishReviewedOnly`, an AI text waits for review; `--strict` fails on every warning. For CI |
@@ -334,14 +331,15 @@ in another header and is not supported.
 | `npm run summarize -- --pages [project or repo] [--force]` | LLM summary per page without one |
 | `npm run summarize -- --plain [project or repo] [--force]` | LLM plain-language version of each page, for Overview mode |
 | `npm run summarize -- --glossary [project or repo] [--force]` | LLM explanation of abbreviations no glossary defines |
-| `npm test` | Unit tests for the core |
-| `npm run typecheck` | TypeScript check |
-| `npm run smoke -- <url>` | Clicks through the sample site in a browser (start `npm run dev` with the sample config first) |
-| `npm run screenshots -- <url> <out dir> <route[@lang]>...` | Screenshots of pages |
-| `npm run build:lib` | Compiles the CLI and build code to `lib/` for the npm package (`npm pack` runs it) |
 
-The browser scripts use Playwright's Chromium, or the installed Chrome when that is not downloaded.
+After `--`, add `--port n` to `dev` and `preview`, `--host` to `dev`, and `--out dir` to `build`, as in
+`npm run dev -- --port 3000`.
 
-The same commands work as the `overdocs` CLI when Overdocs is installed as a package in a hub repo of its own:
-`overdocs dev`, `build`, `preview`, `summarize` and `check`, with the config imported from `'overdocs'` instead of
-`./src/core/config.ts`. Add `--port n` to `dev` and `preview`, `--host` to `dev`, and `--out dir` to `build`.
+## Try it from a clone
+
+To look around without making a hub, clone this repo and run `npm install` and `npm run dev`: that serves the
+sample hub built from the two example repos in `examples/`. To point the clone at your own repos, copy
+`overdocs.config.ts` to `overdocs.config.local.ts` (git-ignored, used when it exists) and list them as under
+[Your repos](#your-repos), but keep its import from `'./src/core/config.ts'`. Edit hub then saves to
+`overdocs.config.local.settings.json`, which is git-ignored too. To pick another config file, set
+`OVERDOCS_CONFIG`.

@@ -9,8 +9,21 @@ npm install
 npm run dev
 ```
 
-This serves the sample hub built from the two example repos in `examples/`. Before a pull request, run the checks
-that CI runs too:
+This serves the sample hub built from the two example repos in `examples/`. The hub commands in
+[Set up and run a hub](guide.md#commands) work here too; these are for working on Overdocs itself:
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Unit tests |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | Biome |
+| `npm run lint:package` | Checks what the two npm packages ship |
+| `npm run smoke -- <url>` | Clicks through the sample site in a browser (start `npm run dev` with the sample config first) |
+| `npm run screenshots -- <url> <out dir> <route[@lang]>...` | Screenshots of pages |
+| `npm run build:lib` | Compiles the CLI and build code to `lib/` for the npm package (`npm pack` runs it) |
+
+The browser scripts use Playwright's Chromium, or the installed Chrome when that is not downloaded. Before a pull
+request, run the checks that CI runs too:
 
 ```sh
 npm run typecheck
