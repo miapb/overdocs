@@ -16,16 +16,16 @@ This opens the sample site built from the two example repos in `examples/`.
 
 ## Start a hub repo
 
-`packages/create-overdocs` makes a repo of its own for a hub, with Overdocs as a dependency instead of a fork:
+The starter makes a repo of its own for a hub, with Overdocs as a dependency instead of a fork:
 
 ```sh
-node packages/create-overdocs/index.mjs our-docs
+npm create overdocs@latest our-docs
 ```
 
 It asks for a title, the repos (`owner/name` for GitHub, `gitlab:group/name`, `azure:org/project/repo` or a
 folder) and how to publish, and writes `overdocs.config.ts`, `package.json`, a README and the files for GitHub
-Pages, Azure Static Web Apps or Docker. Once the packages are published this is `npm create overdocs@latest`. See
-[Deploy a hub](deploy.md) and [Protect your site](protect-your-site.md).
+Pages, Azure Static Web Apps or Docker. From a clone of this repo, `node packages/create-overdocs/index.mjs our-docs`
+does the same. See [Deploy a hub](deploy.md) and [Protect your site](protect-your-site.md).
 
 ## Use your own repos
 
