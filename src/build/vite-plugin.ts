@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { basename, extname, resolve } from 'node:path';
+import { basename, extname, relative, resolve } from 'node:path';
 import { normalizePath, type Plugin, type ViteDevServer } from 'vite';
 import { CHANGES_DAYS, type Changes, type Commit, changesFrom } from '../core/changes.ts';
 import { type OverdocsConfig, type ResolvedConfig, type ResolvedProject, resolveConfig, versionSlug } from '../core/config.ts';
@@ -488,7 +488,8 @@ export function overdocs(options: OverdocsOptions): Plugin {
       try {
         if (req.method === 'GET') {
           if (!content) await load();
-          return sendJson(res, 200, { settings: settingsOf(config), file, saved: existsSync(file), configFile: options.configFile });
+          const shown = (f: string) => relative(process.cwd(), f) || f;
+          return sendJson(res, 200, { settings: settingsOf(config), file: shown(file), saved: existsSync(file), configFile: options.configFile && shown(options.configFile) });
         }
         if (req.method !== 'PUT') return sendJson(res, 405, { error: 'Use GET or PUT.' });
         const { settings, config: next } = checkSettings(options.config, await readBody(req));
