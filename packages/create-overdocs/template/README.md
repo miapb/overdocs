@@ -10,7 +10,8 @@ npm run check    # what CI checks: every repo can be read and no link leads nowh
 npm run build    # the static site in dist/
 ```
 
-Commit `package-lock.json` too: the build runs `npm ci`, which needs it.
+Edit hub saves to `overdocs.config.settings.json`. Commit it, and `package-lock.json` too: the build reads the
+first and runs `npm ci`, which needs the second.
 
 ## Private repos
 

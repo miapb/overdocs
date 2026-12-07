@@ -31,6 +31,12 @@ Azure Static Web Apps or Docker), and makes a small hub repo: the config and a w
 site. The README it writes lists the last steps for your host. See [Set up and run a hub](docs/guide.md) for the
 config.
 
+The repos are listed in `overdocs.config.ts`. While `npm run dev` runs, **Edit hub** at the bottom of the sidebar
+adds, groups and orders them for you and saves them next to the config; commit that file and the published site
+follows.
+
+![The Edit hub page: the hub's repos, each with a name, URL name, folder and branch](docs/images/edit-hub.png)
+
 To run the sample hub from this repo instead, clone it and run `npm install` and `npm run dev`.
 
 ## What you get
