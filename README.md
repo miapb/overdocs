@@ -17,27 +17,25 @@ from `examples/`.
 
 ## Start your own hub
 
-Needs Node 22.18 or newer.
+You don't clone this repo. A hub is a small repo of your own, with a config that lists your repos; Overdocs comes in
+as an npm package, the way Vite does with `npm create vite`. Needs Node 22.18 or newer.
 
-```sh
-npm create overdocs@latest my-docs
-cd my-docs
-npm install
-npm run dev
-```
-
-It asks for a title, your repos (GitHub, GitLab, Azure DevOps or local folders) and where to publish (GitHub Pages,
-Azure Static Web Apps or Docker), and makes a small hub repo: the config and a workflow or Dockerfile that builds the
-site. The README it writes lists the last steps for your host. See [Set up and run a hub](docs/guide.md) for the
-config.
-
-The repos are listed in `overdocs.config.ts`. While `npm run dev` runs, **Edit hub** at the bottom of the sidebar
-adds, groups and orders them for you and saves them next to the config; commit that file and the published site
-follows.
+1. **Make the hub.** In any folder on your machine, run `npm create overdocs@latest our-docs`. It asks for a
+   title, your repos (GitHub, GitLab, Azure DevOps or local folders) and where to publish (GitHub Pages, Azure
+   Static Web Apps or Docker), and writes the folder `our-docs` with `overdocs.config.ts`, a `package.json` and a
+   workflow or Dockerfile that builds the site.
+2. **See it locally.** In `our-docs`, run `npm install` and `npm run dev`, and open the address it prints.
+3. **Add or order repos.** They are listed in `overdocs.config.ts`. While `npm run dev` runs, **Edit hub** at the
+   bottom of the sidebar adds, groups and orders them for you and saves them next to the config.
+4. **Publish.** Push `our-docs` to a new GitHub repo. For GitHub Pages and Azure Static Web Apps, its workflow
+   builds the site, publishes it and rebuilds every night, so it follows changes in your repos. For Docker, build
+   the image where you host it. The README in the hub lists the last steps, such as a token for private repos.
+5. **Upgrade** later with `npm install overdocs@latest` in the hub; [CHANGELOG.md](CHANGELOG.md) says what changed.
 
 ![The Edit hub page: the hub's repos, each with a name, URL name, folder and branch](docs/images/edit-hub.png)
 
-To run the sample hub from this repo instead, clone it and run `npm install` and `npm run dev`.
+See [Set up and run a hub](docs/guide.md) for everything the config can do. To work on Overdocs itself, see
+[Working on Overdocs](docs/contributing.md).
 
 ## What you get
 
