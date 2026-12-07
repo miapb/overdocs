@@ -343,7 +343,7 @@ export function Settings() {
     update({ sources, projects: draft.projects.map((p) => ({ ...p, sources: [...p.sources].sort((a, b) => rank.get(a)! - rank.get(b)!) })) });
   };
   const save = async () => {
-    setStatus({ kind: 'saving', text: 'Saving…' });
+    setStatus({ kind: 'saving', text: 'Saving and reading the repos. A large repo can take a minute the first time.' });
     try {
       const res = await fetch(settingsUrl(), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(draft) });
       const body = (await res.json()) as { error?: string; warning?: string };
