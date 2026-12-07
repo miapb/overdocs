@@ -15,20 +15,23 @@ required.
 **[Open the demo](https://miapb.github.io/overdocs/)**: the sample hub from `examples/`, two small repos of a
 made-up web shop.
 
-To run it yourself you need Node 22.18 or newer:
+## Start your own hub
+
+Needs Node 22.18 or newer.
 
 ```sh
-git clone https://github.com/miapb/overdocs.git && cd overdocs
+npm create overdocs@latest my-docs
+cd my-docs
 npm install
 npm run dev
 ```
 
-Open the address it prints to see a hub built from the two example repos in `examples/`. To try your own repos, list them in
-`overdocs.config.local.ts` (see [Use your own repos](docs/guide.md#use-your-own-repos)).
+It asks for a title, your repos (GitHub, GitLab, Azure DevOps or local folders) and where to publish (GitHub Pages,
+Azure Static Web Apps or Docker), and makes a small hub repo: the config and a workflow or Dockerfile that builds the
+site. The README it writes lists the last steps for your host. See [Set up and run a hub](docs/guide.md) for the
+config.
 
-Once Overdocs is on npm, `npm create overdocs@latest my-docs` will make a hub repo of its own: it asks for a title,
-your repos (GitHub, GitLab, Azure DevOps or local folders) and where to publish (GitHub Pages, Azure Static Web
-Apps or Docker).
+To run the sample hub from this repo instead, clone it and run `npm install` and `npm run dev`.
 
 ## What you get
 

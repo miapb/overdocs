@@ -1,7 +1,6 @@
 {
   "name": "create-overdocs",
-  "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Starts an Overdocs hub: one docs site for many repos.",
   "license": "Apache-2.0",
   "repository": {

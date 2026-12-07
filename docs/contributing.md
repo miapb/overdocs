@@ -50,3 +50,16 @@ Overdocs is meant to go public from a fresh repo, so no earlier commit has to be
 Private terms, such as an employer's or a customer's name, never go in the repo: put them in `.scan-terms.local`
 (one per line, git-ignored) or `OVERDOCS_SCAN_TERMS` (comma-separated). CI reads them from the `SCAN_TERMS`
 repository secret, and also scans the whole history with gitleaks. Third-party notices are in `NOTICE`.
+
+## Releasing to npm
+
+Both packages share one version. Raise `version` in `package.json` and `packages/create-overdocs/package.json`
+together (the starter installs `overdocs` at its own version), commit, then from a clean checkout of `main`:
+
+```sh
+npm ci
+npm publish
+cd packages/create-overdocs && npm publish
+```
+
+`npm publish` builds `lib/` first (`prepack`). Check the contents beforehand with `npm pack --dry-run`.
