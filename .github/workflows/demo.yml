@@ -1,6 +1,6 @@
 name: Demo
 
-# Publishes the sample hub from examples/ to GitHub Pages, so visitors can try Overdocs without cloning it.
+# Publishes Overdocs' own docs and the sample hub from examples/ to GitHub Pages, so visitors can try it without cloning.
 on:
   push:
     branches: [main]
@@ -17,7 +17,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      OVERDOCS_CONFIG: overdocs.config.ts
+      OVERDOCS_CONFIG: overdocs.config.demo.ts
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

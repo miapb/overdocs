@@ -12,8 +12,8 @@ required.
 
 ## Try it
 
-**[Open the demo](https://miapb.github.io/overdocs/)**: the sample hub from `examples/`, two small repos of a
-made-up web shop.
+**[Open the demo](https://miapb.github.io/overdocs/)**: these docs, next to two small repos of a made-up web shop
+from `examples/`.
 
 ## Start your own hub
 

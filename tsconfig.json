@@ -19,5 +19,5 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["src", "scripts", "overdocs.config.ts", "vite.config.ts", "vitest.config.ts"]
+  "include": ["src", "scripts", "overdocs.config.ts", "overdocs.config.demo.ts", "vite.config.ts", "vitest.config.ts"]
 }
