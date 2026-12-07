@@ -14,9 +14,14 @@ that CI runs too:
 
 ```sh
 npm run typecheck
+npm run lint
 npm test
 npm run smoke -- http://localhost:5173
 ```
+
+`npm run lint` is [Biome](https://biomejs.dev/) with its recommended rules, minus a few that clash with how the
+code is written (see `biome.json`). CI also runs `npm run lint:package`, which checks what the two npm packages
+ship, and actionlint on the workflows.
 
 The smoke test clicks through the sample hub, so it needs `npm run dev` running with the sample config
 (`OVERDOCS_CONFIG=overdocs.config.ts` when you also have an `overdocs.config.local.ts`). It needs a git clone, not

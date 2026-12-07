@@ -49,7 +49,14 @@ describe('summaryPrompt', () => {
 // Split at awkward places like a real stream.
 const stream = (text: string) => {
   const chunks = text.match(/[\s\S]{1,7}/g)!;
-  return new Response(new ReadableStream({ start: (c) => (chunks.forEach((s) => c.enqueue(new TextEncoder().encode(s))), c.close()) }));
+  return new Response(
+    new ReadableStream({
+      start(c) {
+        for (const s of chunks) c.enqueue(new TextEncoder().encode(s));
+        c.close();
+      },
+    }),
+  );
 };
 const event = (content: string) => JSON.stringify({ choices: [{ delta: { content } }] });
 const sse = (...parts: string[]) => stream([...parts.map((p) => `data: ${event(p)}\n\n`), 'data: [DONE]\n\n'].join(''));

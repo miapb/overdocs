@@ -131,6 +131,7 @@ export const Markdown = memo(function Markdown({ source, file, markdown, summary
     return found !== source.language || samePage ? found : undefined;
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: linkedLanguage only reads site, lang, source and file
   const components = useMemo((): Partial<Components> => ({
     a({ href, children, node: _node, ...rest }) {
       if (!href) return <a {...rest}>{children}</a>;
@@ -177,7 +178,7 @@ export const Markdown = memo(function Markdown({ source, file, markdown, summary
     img({ src, node: _node, ...rest }) {
       const link = typeof src === 'string' ? resolveLink(source, file, src, { image: true }) : undefined;
       const url = link?.kind === 'asset' ? withBase(link.href) : link?.href;
-      return <img src={url} loading="lazy" {...rest} />;
+      return <img src={url} alt="" loading="lazy" {...rest} />;
     },
     code({ className, children, node: _node, ...rest }) {
       if (className?.split(' ').includes('language-mermaid')) {

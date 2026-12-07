@@ -1,5 +1,5 @@
 import type { Heading, Paragraph, Root } from 'mdast';
-import { toString } from 'mdast-util-to-string';
+import { toString as textOf } from 'mdast-util-to-string';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkGfm from 'remark-gfm';
 import remarkParse from 'remark-parse';
@@ -45,7 +45,7 @@ export function readMarkdown(content: string): MarkdownInfo {
   visit(tree, (node) => {
     switch (node.type) {
       case 'heading': {
-        const text = toString(node as Heading).trim();
+        const text = textOf(node as Heading).trim();
         if (!text) break;
         firstHeading ??= text;
         if ((node as Heading).depth === 1) h1 ??= text;
@@ -64,7 +64,7 @@ export function readMarkdown(content: string): MarkdownInfo {
 
   const intro = tree.children
     .filter((n): n is Paragraph => n.type === 'paragraph')
-    .map((n) => toString(n, { includeImageAlt: false }).replace(/\s+/g, ' ').trim())
+    .map((n) => textOf(n, { includeImageAlt: false }).replace(/\s+/g, ' ').trim())
     .find((t) => t.length >= 20);
 
   const fmTitle = typeof fm.title === 'string' && fm.title.trim() ? fm.title.trim() : undefined;

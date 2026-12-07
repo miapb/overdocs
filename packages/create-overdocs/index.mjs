@@ -2,7 +2,7 @@
 // Makes a hub repo: a config that lists the repos, a package.json with Overdocs, and a workflow that publishes it.
 // Usage: npm create overdocs@latest [folder] [-- --yes]
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { createInterface } from 'node:readline/promises';
 import { fileURLToPath } from 'node:url';
 
@@ -37,7 +37,7 @@ const title = await ask('Title of the site', 'Our docs');
 if (rl) console.log('Repos: owner/name for GitHub, gitlab:group/name, azure:org/project/repo, or a folder such as ../api.');
 const repoList = await ask('Repos, comma-separated', '.');
 const deployKeys = Object.keys(DEPLOYS);
-if (rl) deployKeys.forEach((k, i) => console.log(`  ${i + 1}. ${DEPLOYS[k]}`));
+if (rl) for (const [i, k] of deployKeys.entries()) console.log(`  ${i + 1}. ${DEPLOYS[k]}`);
 const deployAnswer = (await ask('Publish with', '1')).toLowerCase();
 const deploy = deployKeys[Number(deployAnswer) - 1] ?? (deployKeys.includes(deployAnswer) ? deployAnswer : 'pages');
 rl?.close();

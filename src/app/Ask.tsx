@@ -109,6 +109,7 @@ export function AskChat({ open, onClose }: { open: boolean; onClose: () => void 
 
   useEffect(() => () => abort.current?.abort(), []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scrolls down after each new exchange
   useLayoutEffect(() => {
     const el = scroller.current;
     if (el && atBottom.current) el.scrollTop = el.scrollHeight;

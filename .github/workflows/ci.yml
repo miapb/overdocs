@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   pull_request:
 
 permissions:
@@ -24,16 +24,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run lint
+      - name: Check the workflows
+        run: docker run --rm -v "$PWD:/repo" -w /repo rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667 -color
       - name: Build the package code
         run: npm run build:lib
       - run: npm test
+      - name: Check what the packages ship
+        run: npm run lint:package
       - name: Build the sample hub
         run: npm run build
       - name: Smoke test
         run: |
           npx playwright install --with-deps chromium
           npm run dev -- --port 5173 &
-          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:5173 && break; sleep 1; done
+          for _ in $(seq 60); do curl -sf -o /dev/null http://localhost:5173 && break; sleep 1; done
           npm run smoke -- http://localhost:5173
       - name: Scan for secrets and private terms
         run: node scripts/scan.mjs

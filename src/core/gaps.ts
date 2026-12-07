@@ -27,11 +27,11 @@ export interface RepoGaps {
   unowned: string[];
 }
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // Names such as etl-01_load or @org/ui: a match may not run on into more of a name.
 const mentioned = (name: string, texts: string[]) => {
-  const pattern = new RegExp(`(?<![\\p{L}\\p{N}_./@-])${escape(name)}(?![\\p{L}\\p{N}_/-])`, 'iu');
+  const pattern = new RegExp(`(?<![\\p{L}\\p{N}_./@-])${escapeRegExp(name)}(?![\\p{L}\\p{N}_/-])`, 'iu');
   return texts.some((t) => pattern.test(t));
 };
 

@@ -26,8 +26,8 @@ const fileTerms = existsSync('.scan-terms.local') ? readFileSync('.scan-terms.lo
 const terms = [...(process.env.OVERDOCS_SCAN_TERMS ?? '').split(','), ...fileTerms]
   .map((t) => t.trim())
   .filter((t) => t && !t.startsWith('#'));
-const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-for (const term of terms) RULES.push(['Private term', new RegExp(`(?<![\\w])${escape(term)}(?![\\w])`, 'i')]);
+const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+for (const term of terms) RULES.push(['Private term', new RegExp(`(?<![\\w])${escapeRegExp(term)}(?![\\w])`, 'i')]);
 
 const SKIP_DIRS = new Set(['.git', 'node_modules', 'dist']);
 const BINARY = /\.(png|jpe?g|gif|webp|ico|woff2?|ttf|otf|pdf|zip|gz|tgz)$/i;

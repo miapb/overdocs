@@ -1,5 +1,5 @@
 import type { List, PhrasingContent, RootContent, Table } from 'mdast';
-import { toString } from 'mdast-util-to-string';
+import { toString as textOf } from 'mdast-util-to-string';
 import { parser, readFrontmatter } from './markdown.ts';
 import type { SearchDoc } from './search.ts';
 import type { SourceInput } from './site.ts';
@@ -65,14 +65,14 @@ function inlineText(nodes: PhrasingContent[]): string {
 /** A bold start is the term and the rest an aside; otherwise the whole text is the term. */
 function splitTerm(nodes: PhrasingContent[]): { term: string; aside?: string } {
   const first = nodes.find((n) => n.type !== 'text' || n.value.trim());
-  if (first?.type !== 'strong') return { term: toString({ type: 'paragraph', children: nodes }).trim() };
+  if (first?.type !== 'strong') return { term: textOf({ type: 'paragraph', children: nodes }).trim() };
   const aside = inlineText(nodes.slice(nodes.indexOf(first) + 1));
-  return { term: toString(first).trim(), ...(aside && { aside }) };
+  return { term: textOf(first).trim(), ...(aside && { aside }) };
 }
 
 function fromTable(table: Table): { term: string; aside?: string; text: string }[] {
   const [head, ...rows] = table.children;
-  const headers = head?.children.map((c) => toString(c).trim()) ?? [];
+  const headers = head?.children.map((c) => textOf(c).trim()) ?? [];
   const t = headers.findIndex((h) => TERM_HEADER.test(h));
   const d = headers.findIndex((h) => DEFINITION_HEADER.test(h));
   if (t < 0 || d < 0) return [];
@@ -92,7 +92,7 @@ function fromList(list: List): { term: string; text: string }[] {
     if (para?.type !== 'paragraph') return [];
     const [strong, ...rest] = para.children;
     if (strong?.type !== 'strong') return [];
-    const bold = toString(strong).trim();
+    const bold = textOf(strong).trim();
     const after = inlineText(rest);
     const text = bold.endsWith(':') ? after : /^[:–—-]\s/.test(after) || after.startsWith(':') ? after.replace(/^[:–—-]\s*/, '') : '';
     return text ? [{ term: bold.replace(/:$/, '').trim(), text }] : [];
@@ -114,12 +114,12 @@ export function readTerms(markdown: string): { term: string; aside?: string; tex
   return out.filter((t) => t.term.length > 1 && t.term.length <= 80);
 }
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // "API" or "LinearLocation" match only as written; "track" also matches "Track".
 function termPattern(term: string): RegExp {
   const caseSensitive = /\p{Lu}/u.test(term.slice(1));
-  return new RegExp(`(?<![\\p{L}\\p{N}_])${escape(term)}(?![\\p{L}\\p{N}_])`, caseSensitive ? 'u' : 'iu');
+  return new RegExp(`(?<![\\p{L}\\p{N}_])${escapeRegExp(term)}(?![\\p{L}\\p{N}_])`, caseSensitive ? 'u' : 'iu');
 }
 
 const idOf = (term: string) =>

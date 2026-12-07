@@ -456,7 +456,8 @@ export function overdocs(options: OverdocsOptions): Plugin {
   };
   const load = async () => {
     config = applySettings(options.config, options.settings ? await readSettings(options.settings) : undefined);
-    return (content = await loadContent(config, { ...loadOptions, reviewedOnly: building && config.publishReviewedOnly === true }));
+    content = await loadContent(config, { ...loadOptions, reviewedOnly: building && config.publishReviewedOnly === true });
+    return content;
   };
   const json: Record<string, (c: Content) => unknown> = {
     'site.json': (c) => c.site,
